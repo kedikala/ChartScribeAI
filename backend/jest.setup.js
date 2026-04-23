@@ -1,0 +1,14 @@
+process.env.NODE_ENV = 'test';
+process.env.CORS_ORIGIN = 'http://localhost:3000';
+process.env.SESSION_SECRET = 'test-session-secret';
+process.env.EPIC_FHIR_BASE_URL = 'https://example.com/fhir';
+process.env.EPIC_AUTH_URL = 'https://example.com/oauth2';
+process.env.EPIC_CLIENT_ID = 'test-client-id';
+process.env.EPIC_CLIENT_SECRET = 'test-client-secret';
+process.env.EPIC_REDIRECT_URI = 'http://localhost:3000/auth/callback';
+process.env.AWS_REGION = 'us-east-1';
+process.env.AWS_ACCESS_KEY_ID = 'test-aws-access-key';
+process.env.AWS_SECRET_ACCESS_KEY = 'test-aws-secret';
+process.env.AWS_BEDROCK_MODEL_ID = 'anthropic.test-model-v1';
+process.env.OPENAI_API_KEY = 'test-openai-key';
+process.env.ENABLE_AGENT_SERVICE = 'false';

@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gitleaks/gitleaks-action@v2
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      CORS_ORIGIN: http://localhost:3000
+      SESSION_SECRET: ci-session-secret
+      EPIC_FHIR_BASE_URL: https://example.com/fhir
+      EPIC_AUTH_URL: https://example.com/oauth2
+      EPIC_CLIENT_ID: ci-client-id
+      EPIC_CLIENT_SECRET: ci-client-secret
+      EPIC_REDIRECT_URI: http://localhost:3000/auth/callback
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ci-aws-access-key
+      AWS_SECRET_ACCESS_KEY: ci-aws-secret
+      AWS_BEDROCK_MODEL_ID: anthropic.test-model-v1
+      OPENAI_API_KEY: ci-openai-key
+      REACT_APP_API_URL: http://localhost:8000/api
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm install --prefix backend
+      - run: npm test --prefix backend -- --runInBand
+      - run: npm install --prefix frontend
+      - run: npm test --prefix frontend -- --watch=false
+      - run: npm run build --prefix frontend
+      - run: python -m compileall agent-service
